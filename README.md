@@ -1,4 +1,21 @@
-# Folio
+<p align="center">
+  <img src="assets/logo/v2/png/folio-icon-dark-256.png" width="128" height="128" alt="Folio">
+</p>
+
+<h1 align="center">Folio</h1>
+
+<p align="center"><b>Tidy any folder. Undo anytime.</b></p>
+
+<p align="center">
+  <!-- Direct link to the installer: update the version here at each release. -->
+  <a href="https://github.com/aminejalall/FOLIO/releases/download/v1.0.0/Folio-Setup-1.0.0.exe">
+    <img src="docs/download-button.svg" width="320" height="64" alt="Download Folio for Windows">
+  </a>
+</p>
+
+<p align="center"><sub>Free · Offline · Windows 10 &amp; 11 · version 1.0.0 · <a href="https://github.com/aminejalall/FOLIO/releases">all releases</a></sub></p>
+
+---
 
 **Folio tidies a folder for you, and puts everything back if you don't like the result.**
 
@@ -217,7 +234,7 @@ Result: `dist\installer\Folio-Setup-1.0.0.exe` (about 15 MB). The recipe is `pac
 - Adds a Start menu entry, an optional desktop icon, an entry in *Settings › Apps* to uninstall, and offers to launch Folio at the end.
 - **Uninstalling keeps Folio's history** (`%LOCALAPPDATA%\FOLIO`), so past organizations can still be undone after a reinstall.
 - Checks for **Microsoft Edge WebView2** (built into Windows 11) and explains where to get it if it's missing.
-- **For a new release:** raise the version in `packaging\Folio.iss` (`AppVersion`) and `packaging\version_info.txt`, rebuild Folio.exe, then the installer. Never change `AppId`: it's how Windows recognises an update of the same app.
+- **For a new release:** raise the version in `packaging\Folio.iss` (`AppVersion`) and `packaging\version_info.txt`, rebuild Folio.exe, then the installer, and update the download link at the top of this README. Never change `AppId`: it's how Windows recognises an update of the same app.
 
 ---
 

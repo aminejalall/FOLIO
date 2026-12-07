@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="Download Folio for Windows">
+  <!-- The README's download button: Folio's glossy blue pill (same look as the app's primary buttons). -->
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9f1ff"/>
+      <stop offset="1" stop-color="#9fd8ff"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#1d8fff"/>
+      <stop offset="0.45" stop-color="#1d8fff" stop-opacity="0.55"/>
+      <stop offset="0.85" stop-color="#1d8fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="1.05" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="316" height="60" rx="30" fill="url(#base)"/>
+  <rect x="2" y="2" width="316" height="60" rx="30" fill="url(#core)"/>
+  <rect x="2" y="2" width="316" height="60" rx="30" fill="url(#glow)"/>
+  <rect x="14" y="5" width="292" height="16" rx="8" fill="url(#shine)" opacity="0.55"/>
+  <rect x="2.75" y="2.75" width="314.5" height="58.5" rx="29.25" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.5"/>
+  <!-- download arrow -->
+  <g fill="none" stroke="#062a52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(44 20)">
+    <path d="M11 2v15M4.5 11l6.5 6.5 6.5-6.5M3 23h16"/>
+  </g>
+  <text x="178" y="39.5" text-anchor="middle" fill="#062a52"
+        font-family="Segoe UI Variable Display, Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif"
+        font-size="19" font-weight="700">Download for Windows</text>
+</svg>
