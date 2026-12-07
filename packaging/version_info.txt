@@ -1,0 +1,29 @@
+# Windows version details for Folio.exe (shown in Properties > Details).
+# Update `filevers`, `prodvers` and the two version strings for each release.
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0),
+    prodvers=(1, 0, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('040904B0', [
+        StringStruct('CompanyName', 'Folio'),
+        StringStruct('FileDescription', 'Folio - tidy any folder, undo anytime'),
+        StringStruct('FileVersion', '1.0.0'),
+        StringStruct('InternalName', 'Folio'),
+        StringStruct('OriginalFilename', 'Folio.exe'),
+        StringStruct('ProductName', 'Folio'),
+        StringStruct('ProductVersion', '1.0.0'),
+        StringStruct('LegalCopyright', 'Copyright (c) 2026 Jalal Mohamed Amine'),
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)

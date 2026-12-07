@@ -1,0 +1,26 @@
+# What Git must never upload. Everything else in the folder is the public project.
+
+# Python environment and caches (anyone can recreate them from requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# Build output: the .exe and installer go on the GitHub Releases page, not in the code
+build/
+dist/
+
+# The brand films, renders, voice work and promo videos: personal production work, too big for Git
+production/
+promotional videos/
+
+# Local editor and assistant settings
+.claude/
+.vscode/
+.idea/
+
+# Leftovers
+*.bak
+*.tmp
+*.log
+Thumbs.db
+desktop.ini

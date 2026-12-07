@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Folio — character mark -->
+  <defs>
+    <clipPath id="body"><circle cx="512.0" cy="512.0" r="378.88"/></clipPath>
+
+    <!-- 1. body: light source top-left -->
+    <radialGradient id="g-body" gradientUnits="userSpaceOnUse" cx="466.5344" cy="292.2496" r="587.264">
+      <stop offset="0" stop-color="#5fd2ff"/>
+      <stop offset="0.22" stop-color="#01b8fe"/>
+      <stop offset="0.55" stop-color="#0b5be0"/>
+      <stop offset="1" stop-color="#0a2c9e"/>
+    </radialGradient>
+
+    <!-- 3. fresnel: brighter towards the edge -->
+    <radialGradient id="g-fresnel" gradientUnits="userSpaceOnUse" cx="512.0" cy="512.0" r="378.88">
+      <stop offset="0.78" stop-color="#9fe4ff" stop-opacity="0"/>
+      <stop offset="0.94" stop-color="#9fe4ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e2f7ff" stop-opacity="0.7"/>
+    </radialGradient>
+
+    <!-- 5. rim light: only along the top edge -->
+    <linearGradient id="g-rimfade" gradientUnits="userSpaceOnUse" x1="0" y1="133.12" x2="0" y2="398.336">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="m-rim"><rect width="1024" height="2048" fill="url(#g-rimfade)"/></mask>
+
+    <radialGradient id="g-soft" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="g-eye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e4f6ff"/>
+    </linearGradient>
+
+    <filter id="f-blur-xl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="41.6768"/></filter>
+    <filter id="f-blur-l" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="22.732799999999997"/></filter>
+    <filter id="f-blur-m" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7.5776"/></filter>
+    <filter id="f-blur-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.8944"/></filter>
+    <filter id="f-blur-glint" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.4099199999999996"/></filter>
+    <filter id="f-halo" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="60.6208"/></filter>
+    <filter id="f-eyeglow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5.30432" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- glow Folio casts on the background -->
+  <circle cx="512.0" cy="512.0" r="348.56960000000004" fill="#01b8fe" opacity="0.32" filter="url(#f-halo)"/>
+  <g clip-path="url(#body)">
+    <!-- 1 body --><circle cx="512.0" cy="512.0" r="378.88" fill="url(#g-body)"/>
+    <!-- 2 core: light inside the glass, behind the face -->
+    <ellipse cx="534.7328" cy="513.51552" rx="272.79359999999997" ry="227.328" fill="#bfeeff" opacity="0.34" filter="url(#f-blur-xl)"/>
+    <!-- 3 fresnel --><circle cx="512.0" cy="512.0" r="378.88" fill="url(#g-fresnel)"/>
+    <!-- 4 rim light along the top edge -->
+    <circle cx="512.0" cy="512.0" r="374.33344" fill="none" stroke="#ffffff" stroke-width="4.54656"
+            opacity="0.75" mask="url(#m-rim)" filter="url(#f-blur-s)"/>
+    <!-- 5 highlight: soft reflection, then a tiny crisp glint -->
+    <ellipse cx="383.1808" cy="261.9392" rx="174.28480000000002" ry="83.3536" fill="url(#g-soft)" opacity="0.5"
+             transform="rotate(-22 383.1808 261.9392)" filter="url(#f-blur-l)"/>
+    <ellipse cx="398.336" cy="193.74080000000004" rx="28.416" ry="10.60864" fill="#ffffff" opacity="0.82"
+             transform="rotate(-18 398.336 193.74080000000004)" filter="url(#f-blur-glint)"/>
+    <!-- 6 face, set into the glass: a faint shadow below, then the white -->
+    <g fill="#0a2c9e" stroke="#0a2c9e" opacity="0.28" transform="translate(0 9.09312)" filter="url(#f-blur-m)"><rect x="404.0192" y="403.64032" width="75.776" height="143.9744" rx="37.888"/><rect x="589.6704" y="403.64032" width="75.776" height="143.9744" rx="37.888"/><path d="M481.6896 567.7711360000001 Q534.7328 629.3012480000001 587.776 567.7711360000001" fill="none" stroke-width="24.24832" stroke-linecap="round"/></g>
+    <g fill="url(#g-eye)" stroke="#ffffff" filter="url(#f-eyeglow)"><rect x="404.0192" y="403.64032" width="75.776" height="143.9744" rx="37.888"/><rect x="589.6704" y="403.64032" width="75.776" height="143.9744" rx="37.888"/><path d="M481.6896 567.7711360000001 Q534.7328 629.3012480000001 587.776 567.7711360000001" fill="none" stroke-width="24.24832" stroke-linecap="round"/></g>
+  </g>
+</svg>

@@ -1,0 +1,1030 @@
+/* =============================================================================
+   Folio — style.css
+   1. Theme variables     5. Folder (home)       9. Plan (preview)
+   2. Base & controls     6. Library layout      10. Motion preferences
+   3. Glass material      7. Shelf (3D view)
+   4. Folio, the character 8. Card, findings, chart, list
+   ============================================================================= */
+
+/* ---------- 1. Theme variables ----------
+   The background is ONE flat color per theme. Color and gradients live in
+   Folio, the buttons and the category swatches. */
+:root {
+  --bg: #060708;
+  --surface: #0f1113;
+  --surface-2: #171a1d;
+  --text: #f1f3f5;
+  --text-2: #a3a9b0;
+  --text-3: #6b7178;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-2: rgba(255, 255, 255, 0.13);
+  --field: rgba(255, 255, 255, 0.045);
+  --accent: #01b8fe;
+  --accent-text: #4fcfff;
+  --accent-soft: rgba(1, 184, 254, 0.14);
+  --warn: #f5b85a;
+  --warn-soft: rgba(245, 184, 90, 0.13);
+  --danger: #ff6b78;
+  --ink: #f1f3f5;                    /* secondary "solid" buttons */
+  --ink-text: #060708;
+  --glass-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --sheet-shadow: -10px 14px 28px rgba(0, 0, 0, 0.5);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #fbfbfc; --surface: #ffffff; --surface-2: #f2f4f6;
+    --text: #0d1114; --text-2: #565d65; --text-3: #8d939a;
+    --line: rgba(0, 0, 0, 0.07); --line-2: rgba(0, 0, 0, 0.12); --field: rgba(0, 0, 0, 0.035);
+    --accent-text: #0081b8; --accent-soft: rgba(1, 184, 254, 0.12);
+    --warn: #a2620b; --warn-soft: rgba(162, 98, 11, 0.1); --danger: #c62a3a;
+    --ink: #0d1114; --ink-text: #fbfbfc;
+    --glass-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+    --glass-shadow: 0 14px 40px rgba(10, 20, 30, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1),
+      0 0 0 1px rgba(0, 0, 0, 0.06);
+    --card-shadow: 0 24px 60px rgba(10, 20, 30, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.07);
+    --sheet-shadow: -10px 14px 26px rgba(10, 20, 30, 0.14);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #fbfbfc; --surface: #ffffff; --surface-2: #f2f4f6;
+  --text: #0d1114; --text-2: #565d65; --text-3: #8d939a;
+  --line: rgba(0, 0, 0, 0.07); --line-2: rgba(0, 0, 0, 0.12); --field: rgba(0, 0, 0, 0.035);
+  --accent-text: #0081b8; --accent-soft: rgba(1, 184, 254, 0.12);
+  --warn: #a2620b; --warn-soft: rgba(162, 98, 11, 0.1); --danger: #c62a3a;
+  --ink: #0d1114; --ink-text: #fbfbfc;
+  --glass-tint: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+  --glass-shadow: 0 14px 40px rgba(10, 20, 30, 0.1), inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 24px 60px rgba(10, 20, 30, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.07);
+  --sheet-shadow: -10px 14px 26px rgba(10, 20, 30, 0.14);
+  color-scheme: light;
+}
+
+/* ---------- 2. Base & controls ---------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+/* Nothing may widen the page: things that slide out sideways (the category list
+   when a file card opens) are clipped at the window edge instead of adding a scrollbar. */
+html { overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-size: 0.9em; letter-spacing: -0.01em; }
+.muted { color: var(--text-3); }
+.small-text { font-size: 12px; }
+[hidden] { display: none !important; }
+svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 18px;
+  border: 1px solid var(--line-2); border-radius: 999px; background: var(--field);
+  cursor: pointer; white-space: nowrap;
+  transition: transform 180ms var(--spring), filter 160ms, border-color 160ms, opacity 160ms;
+}
+.button:hover:not(:disabled) { border-color: var(--text-3); }
+.button:active:not(:disabled) { transform: scale(0.96); }
+.button.ghost { background: transparent; }
+.button:disabled { opacity: 0.38; cursor: not-allowed; }
+.button.small { height: 30px; padding: 0 14px; font-size: 13px; }
+
+/* Primary: a glossy blue pill — white rim, blue glow at the core. */
+.button.primary, .gloss {
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: #062a52; font-weight: 600;
+  background:
+    radial-gradient(70% 60% at 50% 105%, rgba(255, 255, 255, 0.9), transparent 70%),
+    radial-gradient(60% 75% at 50% 30%, #1d8fff 0%, rgba(29, 143, 255, 0.55) 45%, transparent 80%),
+    linear-gradient(180deg, #d9f1ff, #9fd8ff);
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.95), inset 0 -4px 10px rgba(255, 255, 255, 0.5),
+    0 8px 22px rgba(1, 140, 254, 0.32);
+}
+.button.primary:hover:not(:disabled) { filter: brightness(1.06) saturate(1.1); border-color: #fff; }
+
+/* Cancel / undo / delete: quiet by default, plain flat red on hover.
+   No gradient, no gloss: red is a warning, it should read instantly. */
+:root { --red: #e5484d; }
+.button.danger, .icon-button.danger { transition: background 160ms var(--ease), color 160ms, border-color 160ms, transform 180ms var(--spring); }
+.button.danger:hover:not(:disabled), .button.danger:focus-visible {
+  background: var(--red); border-color: var(--red); color: #fff;
+}
+.icon-button.danger:hover, .icon-button.danger:focus-visible { background: var(--red); color: #fff; }
+/* The confirming button of a destructive action: red from the start. */
+.button.danger.solid { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+.button.danger.solid:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-icon { width: 15px; height: 15px; }
+.button.primary:disabled { filter: saturate(0.2); }
+
+.input {
+  height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--field);
+}
+.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+select.input { padding-right: 8px; }
+/* Dropdowns (JS builds them around each hidden <select>): a pill button with a
+   chevron inset from its edge that turns over while the list is open, and a
+   solid list that unfolds from the button. */
+.select { position: relative; display: inline-flex; }
+.filters .select { min-width: 150px; }       /* steady width: choosing a shorter name doesn't shift the bar */
+.select.open { z-index: 40; }
+.select select {                         /* the real select: kept for its value, never shown */
+  position: absolute; inset: 0; opacity: 0; pointer-events: none; width: 100%;
+}
+.select-button {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; width: 100%; min-width: 0;
+  padding: 0 38px 0 14px; cursor: pointer; text-align: left; white-space: nowrap;
+  transition: border-color 160ms var(--ease), background 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.select-button:hover { border-color: var(--text-3); }
+.select-button .select-label { overflow: hidden; text-overflow: ellipsis; }
+.select-button .dot, .select-option .dot { width: 14px; height: 9px; }
+.select-button::after {
+  content: ""; position: absolute; right: 16px; top: 50%; width: 6px; height: 6px; margin-top: -5px;
+  border-right: 1.6px solid var(--text-2); border-bottom: 1.6px solid var(--text-2);
+  transform: rotate(45deg); pointer-events: none;
+  transition: transform 320ms var(--spring), margin-top 320ms var(--spring), border-color 160ms;
+}
+.select-button:hover::after { border-color: var(--text); }
+.select.open .select-button { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.select.open .select-button::after { transform: rotate(225deg); margin-top: -1px; border-color: var(--accent-text); }
+
+.select-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: max(100%, 190px); max-height: min(320px, 60vh);
+  overflow-y: auto; padding: 5px; border-radius: 14px; background: var(--surface); box-shadow: var(--card-shadow);
+  scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  transform-origin: 50% 0; opacity: 0; scale: 0.96; translate: 0 -4px; visibility: hidden; pointer-events: none;
+  transition: opacity 160ms var(--ease), scale 200ms var(--ease), translate 200ms var(--ease), visibility 0s linear 200ms;
+}
+.select-menu.align-right { left: auto; right: 0; }
+.select.open .select-menu {
+  opacity: 1; scale: 1; translate: 0 0; visibility: visible; pointer-events: auto;
+  transition: opacity 160ms var(--ease), scale 260ms var(--spring), translate 260ms var(--spring), visibility 0s;
+}
+.select-option {
+  display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 30px 0 10px; border-radius: 9px;
+  font-size: 13px; color: var(--text-2); cursor: pointer; white-space: nowrap; position: relative;
+}
+.select-option.active { background: var(--field); color: var(--text); }
+.select-option.selected { color: var(--text); font-weight: 600; }
+.select-option.selected::after {          /* a small tick on the current choice */
+  content: ""; position: absolute; right: 12px; top: 50%; width: 4px; height: 8px; margin-top: -6px;
+  border-right: 1.6px solid var(--accent-text); border-bottom: 1.6px solid var(--accent-text); transform: rotate(45deg);
+}
+select.input option { background: var(--surface); }
+.check { display: inline-flex; align-items: center; gap: 7px; color: var(--text-2); cursor: pointer; user-select: none; font-size: 13px; }
+input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.link { border: 0; background: none; color: var(--text-3); cursor: pointer; padding: 4px 2px; font-size: 13px; }
+.link:hover { color: var(--text); }
+.icon-button {
+  width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-2); cursor: pointer; transition: background 140ms, color 140ms;
+}
+.icon-button svg { width: 17px; height: 17px; }
+.icon-button:hover, .icon-button.active { background: var(--field); color: var(--text); }
+
+/* Category colors as small glossy glass pills. Set --c on the element. */
+.dot {
+  display: inline-block; flex-shrink: 0; border-radius: 999px;
+  background:
+    radial-gradient(70% 55% at 45% 18%, rgba(255, 255, 255, 0.85), transparent 70%),
+    radial-gradient(120% 120% at 50% 30%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -2px 4px color-mix(in srgb, var(--c) 60%, #000),
+    0 0 10px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.dot { width: 16px; height: 10px; }
+
+/* Legend swatch: a color core with a liquid-glass pill on top. The glass
+   (JS module) bends the core's edges, like the gradient-pill reference. */
+.swatch { position: relative; width: 58px; height: 30px; display: inline-block; flex-shrink: 0; }
+.swatch-core {
+  position: absolute; inset: 4px 6px; border-radius: 999px;
+  background:
+    radial-gradient(60% 70% at 50% 25%, color-mix(in srgb, var(--c) 45%, #fff), transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--c) 80%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+}
+.swatch-glass {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.12));
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 4px rgba(255, 255, 255, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32), 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+:root[data-theme="light"] .swatch-glass { box-shadow: inset 0 1.5px 1px #fff, inset 0 -2px 4px rgba(255, 255, 255, 0.5),
+  inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 14px rgba(20, 40, 70, 0.14); }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .swatch-glass { box-shadow: inset 0 1.5px 1px #fff, inset 0 -2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 6px 14px rgba(20, 40, 70, 0.14); }
+}
+
+/* ---------- 3. Glass material ---------- */
+.glass {
+  background: var(--glass-tint);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 22px; height: 56px; padding: 0 10px 0 14px; border-radius: 28px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font: 600 15px/1 var(--font-display); }
+.steps { display: flex; align-items: center; gap: 6px; }
+.step {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 8px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--text-2); cursor: pointer;
+  font-weight: 500;            /* same weight active or not: the bar never changes width */
+  transition: background 160ms var(--ease), color 160ms;
+}
+.step .n {
+  width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  font-size: 11px; font-weight: 700; border: 1px solid var(--line-2);
+}
+.step:hover:not(:disabled) { color: var(--text); }
+.step.active { background: var(--field); color: var(--text); }
+.step.active .n { border: 1px solid rgba(255, 255, 255, 0.8); color: #062a52;
+  background: radial-gradient(60% 70% at 50% 30%, #1d8fff, #8fd3ff 80%); box-shadow: inset 0 1px 2px #fff, 0 0 10px rgba(1, 184, 254, 0.45); }
+.step.done .n { border-color: var(--accent); color: var(--accent-text); }
+.step:disabled { opacity: 0.4; cursor: default; }
+.step-line { width: 18px; height: 1px; background: var(--line-2); }
+.top-actions { display: flex; gap: 2px; padding-left: 8px; border-left: 1px solid var(--line); }
+
+/* ---------- Views ---------- */
+/* Screen entrance. The screen itself only SLIDES; the fade is a veil in the
+   background colour fading away ON TOP of it. Fading the screen's own opacity
+   would switch its liquid glass off until the fade ends (the browser computes
+   glass against an empty backdrop inside a semi-transparent layer).
+   The veil's resting opacity is 0, so with animations disabled it's invisible. */
+.view { position: relative; max-width: 1180px; margin: 0 auto; padding: 116px 48px 130px; animation: enter 360ms var(--ease); }
+@keyframes enter { from { transform: translateY(8px); } }
+.view::after {
+  content: ""; position: absolute; inset: 0; z-index: 25; pointer-events: none;
+  background: var(--bg); opacity: 0; animation: veil 320ms var(--ease);
+}
+@keyframes veil { from { opacity: 1; } }
+.view-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.say { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.say h1 { font: 600 26px/1.2 var(--font-display); letter-spacing: -0.02em; word-break: break-word; }
+.say p { margin-top: 4px; color: var(--text-2); }
+.actions { display: flex; gap: 8px; flex-shrink: 0; }
+.panel-title { font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: 0.02em; margin-bottom: 10px; }
+
+/* ---------- 4. Folio, the character ----------
+   A glass sphere lit from the top-left — the same layers as the logo
+   (tools/make_logo.py), rebuilt in CSS so he stays alive (eyes follow the
+   pointer, colors change with his mood). Set --s for his size.
+
+   Colors are 5 registered variables (@property), so moods can TRANSITION:
+     --f1 light edge tint   --f2 sky   --f3 blue   --f4 deep   --f5 ink
+   Layers:  background = fresnel edge + inner glow + body gradient
+            box-shadow = halo + drop shadow + top rim light
+            ::before   = soft reflection      ::after = tiny glint
+            .eyes      = the eyes (his only features: moods live in them)  */
+@property --f1 { syntax: "<color>"; inherits: true; initial-value: #d6f4ff; }
+@property --f2 { syntax: "<color>"; inherits: true; initial-value: #5fd2ff; }
+@property --f3 { syntax: "<color>"; inherits: true; initial-value: #01b8fe; }
+@property --f4 { syntax: "<color>"; inherits: true; initial-value: #0b5be0; }
+@property --f5 { syntax: "<color>"; inherits: true; initial-value: #0a2c9e; }
+
+.folio {
+  --s: 40px;
+  position: relative; display: block; flex-shrink: 0;
+  width: var(--s); height: var(--s); border-radius: 50%;
+  background:
+    /* fresnel: glass brightens toward its edge */
+    radial-gradient(closest-side, transparent 78%, color-mix(in srgb, var(--f1) 22%, transparent) 94%,
+                    color-mix(in srgb, var(--f1) 70%, transparent) 100%),
+    /* inner glow: light inside the glass, behind the face */
+    radial-gradient(36% 30% at 50% 52%, color-mix(in srgb, var(--f1) 34%, transparent), transparent),
+    /* body: light top-left, deep ink at the edges */
+    radial-gradient(77.5% 77.5% at 44% 21%, var(--f2) 0%, var(--f3) 22%, var(--f4) 55%, var(--f5) 100%);
+  box-shadow:
+    0 0 calc(var(--s) * 0.45) color-mix(in srgb, var(--f3) 34%, transparent),
+    0 calc(var(--s) * 0.1) calc(var(--s) * 0.22) rgba(0, 0, 0, 0.25),
+    inset 0 calc(var(--s) * 0.022) calc(var(--s) * 0.012) rgba(255, 255, 255, 0.7);   /* rim light */
+  transition: --f1 600ms var(--ease), --f2 600ms var(--ease), --f3 600ms var(--ease),
+              --f4 600ms var(--ease), --f5 600ms var(--ease);
+}
+.folio::before {                        /* soft reflection, top-left */
+  content: ""; position: absolute; left: 10%; top: 6%; width: 46%; height: 22%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent);
+  rotate: -22deg; filter: blur(calc(var(--s) * 0.03)); pointer-events: none;
+}
+.folio::after {                         /* tiny crisp glint */
+  content: ""; position: absolute; left: 31%; top: 6.6%; width: 7.5%; height: 2.8%; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85); rotate: -18deg; filter: blur(max(0.4px, calc(var(--s) * 0.0045)));
+  pointer-events: none;
+}
+
+.folio .eyes {
+  position: absolute; left: 50%; top: 46%;
+  transform: translate(calc(-50% + var(--lx, 0px)), calc(-50% + var(--ly, 0px)));
+  transition: transform 220ms var(--ease);
+}
+.folio .eye-row { display: flex; gap: calc(var(--s) * 0.145); }
+.folio .eye {
+  display: block; width: calc(var(--s) * 0.1); height: calc(var(--s) * 0.19);
+  border-radius: 999px; background: linear-gradient(#ffffff, #e4f6ff);
+  /* white glow + a faint shadow below: the face sits INTO the glass */
+  box-shadow: 0 0 calc(var(--s) * 0.05) rgba(255, 255, 255, 0.75),
+              0 calc(var(--s) * 0.014) calc(var(--s) * 0.02) color-mix(in srgb, var(--f5) 45%, transparent);
+  animation: blink 5.5s infinite;
+  transition: height 240ms var(--ease), width 240ms var(--ease), transform 240ms var(--spring), border-radius 240ms;
+}
+.folio .eye:nth-child(2) { animation-delay: 0.05s; }
+@keyframes blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 0.12; } }
+
+/* ---- Moods (expressed with the eyes only — Folio has no mouth) ---- */
+
+/* Working on a folder: eyes narrow in concentration and read left-right; a gentle pulse. */
+.folio.is-scanning { animation: pulse 1.6s ease-in-out infinite; }
+.folio.is-scanning .eye-row { animation: sweep 0.9s ease-in-out infinite alternate; }
+.folio.is-scanning .eye { height: calc(var(--s) * 0.15); }
+@keyframes pulse { 50% { scale: 1.035; } }
+@keyframes sweep { from { translate: calc(var(--s) * -0.12) 0; } to { translate: calc(var(--s) * 0.12) 0; } }
+
+.folio.is-happy { --f1: #e6fbff; --f2: #8ee9ff; --f3: #12c6ff; --f4: #1d6ff0; --f5: #1240b8; animation: hop 700ms var(--spring); }
+.folio.is-happy .eye {
+  animation: none; height: calc(var(--s) * 0.08); width: calc(var(--s) * 0.15); background: transparent;
+  box-shadow: none; border: calc(var(--s) * 0.042) solid #fff; border-bottom: 0; border-radius: 999px 999px 0 0;
+}
+@keyframes hop { 30% { translate: 0 calc(var(--s) * -0.18); scale: 0.95 1.06; } 60% { translate: 0 0; scale: 1.06 0.94; } }
+
+/* Can't accept it (protected folder): red, frowning, shakes. */
+.folio.is-angry { --f1: #ffe0e4; --f2: #ff9aa5; --f3: #ff3b52; --f4: #c4142f; --f5: #6e0618; animation: shake 420ms ease-in-out 2; }
+.folio.is-angry .eye { animation: none; height: calc(var(--s) * 0.15); }
+.folio.is-angry .eye:first-child { transform: rotate(-32deg); }   /* "\ /" */
+.folio.is-angry .eye:last-child { transform: rotate(32deg); }
+@keyframes shake { 20%, 60% { translate: calc(var(--s) * -0.05) 0; } 40%, 80% { translate: calc(var(--s) * 0.05) 0; } }
+
+/* Something went wrong: amber, uneasy, a small frown. */
+.folio.is-worried { --f1: #fff0cc; --f2: #ffd98a; --f3: #f5a314; --f4: #c46a06; --f5: #7a3c03; animation: tremble 160ms linear 6; }
+.folio.is-worried .eye { animation: none; height: calc(var(--s) * 0.14); }
+.folio.is-worried .eye:first-child { transform: rotate(22deg); }   /* "/ \" */
+.folio.is-worried .eye:last-child { transform: rotate(-22deg); }
+@keyframes tremble { 50% { translate: calc(var(--s) * 0.02) 0; } }
+
+/* Something is dragged in: eyes wide open, a bounce. */
+.folio.is-eager { animation: eager 900ms ease-in-out infinite; }
+.folio.is-eager .eye { animation: none; width: calc(var(--s) * 0.125); height: calc(var(--s) * 0.24); }
+@keyframes eager { 50% { translate: 0 calc(var(--s) * -0.05); scale: 1.03; } }
+
+/* Doesn't know (folder not found, nothing matches): grey, looks around,
+   uneven eyes — the classic "huh?". */
+.folio.is-lost { --f1: #eef2f7; --f2: #d3dce8; --f3: #9aa8bd; --f4: #66758c; --f5: #3c475a; animation: wobble 2.6s ease-in-out infinite; }
+.folio.is-lost .eye-row { animation: lookaround 2.6s ease-in-out infinite; align-items: center; }
+.folio.is-lost .eye:first-child { height: calc(var(--s) * 0.12); }
+@keyframes wobble { 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
+@keyframes lookaround { 0%, 100% { translate: calc(var(--s) * -0.09) calc(var(--s) * -0.06); } 50% { translate: calc(var(--s) * 0.09) calc(var(--s) * -0.06); } }
+
+/* Thinking dots: three little bubbles above Folio while he works on a folder. */
+.thinking {
+  position: absolute; display: flex; gap: 7px; pointer-events: none;
+  opacity: 0; translate: 0 6px; transition: opacity 240ms var(--ease), translate 240ms var(--ease);
+}
+.thinking i {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #8fdcff 60%, #2a8cff);
+  box-shadow: 0 0 8px rgba(1, 184, 254, 0.5);
+  animation: think 1.2s ease-in-out infinite;
+}
+.thinking i:nth-child(2) { animation-delay: 0.15s; }
+.thinking i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes think { 0%, 100% { translate: 0 0; opacity: 0.45; } 40% { translate: 0 -6px; opacity: 1; } }
+
+/* ---------- 5. Folder (home) ---------- */
+/* Home is one composition centred in the window, whatever its size: no scroll. */
+.home { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding-top: 96px; padding-bottom: 36px; }
+.hello { text-align: center; margin-bottom: 44px; max-width: 560px; }
+.hello h1 { font: 600 40px/1.1 var(--font-display); letter-spacing: -0.03em; }
+.hello p { margin-top: 10px; color: var(--text-2); font-size: 16px; }
+.hello.error p { color: var(--danger); }
+
+.big-folder {
+  position: relative; width: 500px; height: 330px; padding: 0; border: 0; background: none;
+  cursor: pointer; perspective: 1200px; text-align: left; color: var(--text);
+}
+/* The folder is quiet glass so Folio stays the hero:
+   back = clear glass with a hint of blue, front = light frosted glass. */
+:root {
+  --folder-front: linear-gradient(180deg, rgba(190, 225, 255, 0.20), rgba(120, 180, 255, 0.10));
+  --folder-front-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(200, 230, 255, 0.28),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  --paper: #eef5ff;
+  --paper-2: #e2eeff;
+  --paper-3: #d3e6ff;
+}
+:root[data-theme="light"] {
+  --folder-front: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(225, 240, 255, 0.5));
+  --folder-front-rim: inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(55, 129, 252, 0.16),
+    0 20px 50px rgba(20, 60, 120, 0.14);
+  --paper: #ffffff; --paper-2: #f3f8ff; --paper-3: #e6f0ff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --folder-front: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(225, 240, 255, 0.5));
+    --folder-front-rim: inset 0 1.5px 1px rgba(255, 255, 255, 1), inset 0 0 0 1px rgba(55, 129, 252, 0.16),
+      0 20px 50px rgba(20, 60, 120, 0.14);
+    --paper: #ffffff; --paper-2: #f3f8ff; --paper-3: #e6f0ff;
+  }
+}
+/* One SVG shape (body + tab), so there is no seam where they meet.
+   Its colors come from these variables, set per theme. */
+:root {
+  --fb-fill-top: rgba(120, 175, 255, 0.11); --fb-fill-bottom: rgba(120, 175, 255, 0.04);
+  --fb-rim-top: rgba(205, 228, 255, 0.34);  --fb-rim-bottom: rgba(160, 200, 255, 0.08);
+}
+:root[data-theme="light"] {
+  --fb-fill-top: rgba(55, 129, 252, 0.10); --fb-fill-bottom: rgba(55, 129, 252, 0.04);
+  --fb-rim-top: rgba(55, 129, 252, 0.26);  --fb-rim-bottom: rgba(55, 129, 252, 0.10);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fb-fill-top: rgba(55, 129, 252, 0.10); --fb-fill-bottom: rgba(55, 129, 252, 0.04);
+    --fb-rim-top: rgba(55, 129, 252, 0.26);  --fb-rim-bottom: rgba(55, 129, 252, 0.10);
+  }
+}
+.folder-back {
+  position: absolute; left: 0; top: -18px; width: 500px; height: 348px; overflow: visible;
+}
+.paper {
+  position: absolute; left: 50%; width: 70%; height: 104px; border-radius: 12px; bottom: 180px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 6px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 500ms var(--spring);
+}
+.paper.p1 { background: var(--paper); transform: translateX(-50%) rotate(-2deg); }
+.paper.p2 { background: var(--paper-2); transform: translateX(-46%) translateY(10px) rotate(2deg); width: 64%; }
+.paper.p3 { background: var(--paper-3); transform: translateX(-54%) translateY(20px) rotate(-1deg); width: 58%; }
+
+.folio-hero {
+  position: absolute; left: 50%; bottom: 150px; margin-left: calc(var(--s) / -2);
+  transition: transform 500ms var(--spring);
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float { 50% { translate: 0 -6px; } }
+
+.folder-front {
+  position: absolute; left: -6px; right: -6px; bottom: 0; height: 196px; border-radius: 24px;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 28px;
+  transform-origin: 50% 100%; transition: transform 500ms var(--spring);
+  background: var(--folder-front); box-shadow: var(--folder-front-rim);   /* overrides .glass */
+}
+.folder-label { font: 600 22px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.folder-meta { margin-top: 6px; color: var(--text-2); }
+.folder-plus {
+  position: absolute; right: 22px; bottom: 22px; width: 56px; height: 56px; border-radius: 20px;
+  display: grid; place-items: center; transition: transform 300ms var(--spring), opacity 200ms;
+}
+.folder-plus svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.folder-progress { position: absolute; left: 28px; right: 28px; bottom: 14px; height: 3px; overflow: hidden; border-radius: 2px; opacity: 0; }
+.folder-progress span { display: block; width: 30%; height: 100%; background: var(--accent); border-radius: 2px; animation: slide 1.1s var(--ease) infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
+
+.big-folder:hover .folder-front, .big-folder:focus-visible .folder-front { transform: rotateX(-14deg); }
+.big-folder:hover .folio-hero { transform: translateY(-26px); }
+.big-folder:hover .paper.p1 { transform: translateX(-50%) translateY(-22px) rotate(-3deg); }
+.big-folder:hover .paper.p2 { transform: translateX(-44%) translateY(-10px) rotate(4deg); }
+.big-folder:hover .folder-plus { transform: rotate(90deg); }
+/* Drop-ready: a folder is being dragged over the window. The folder opens
+   wider than on hover and its front glows, inviting the drop. */
+.big-folder.drop-ready .folder-front {
+  transform: rotateX(-20deg);
+  box-shadow: var(--folder-front-rim), 0 0 0 2px var(--accent), 0 0 48px rgba(1, 184, 254, 0.35);
+}
+.big-folder.drop-ready .folio-hero { transform: translateY(-40px); }
+.big-folder.drop-ready .paper.p1 { transform: translateX(-50%) translateY(-30px) rotate(-4deg); }
+.big-folder.drop-ready .paper.p2 { transform: translateX(-42%) translateY(-16px) rotate(5deg); }
+.big-folder.drop-ready .folder-plus { transform: rotate(90deg) scale(1.08); }
+
+.big-folder.busy { cursor: progress; }
+.big-folder.busy .folder-front { transform: rotateX(-8deg); }
+.big-folder.busy .folio-hero { transform: translateY(-14px); }
+.big-folder.busy .folder-plus { opacity: 0; }
+.big-folder .thinking { left: calc(50% + 58px); bottom: 300px; }
+.big-folder.busy .thinking { opacity: 1; translate: 0 0; }
+.big-folder.busy .folder-progress { opacity: 1; }
+.big-folder.busy .paper { animation: shuffle 1.4s var(--ease) infinite; }
+.big-folder.busy .paper.p2 { animation-delay: 0.2s; }
+.big-folder.busy .paper.p3 { animation-delay: 0.4s; }
+@keyframes shuffle { 50% { translate: 0 -16px; } }
+
+/* Stop (while reading a folder): a steady pill, the same width for "Stop" and
+   "Stopping…", with its label in the exact middle. */
+#stop-scan { min-width: 104px; height: 32px; padding: 0 18px 3px; line-height: 1; text-align: center; }
+.home-foot { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 80px; }
+.path-form { display: flex; gap: 8px; width: 500px; }
+.path-form .input { flex: 1; }
+.scan-button { min-width: 84px; }
+.scan-button:disabled { opacity: 0.5; cursor: default; }      /* nothing to scan yet: quiet */
+.scan-button.primary { animation: wake 420ms var(--spring); }
+@keyframes wake { from { transform: scale(0.92); } }
+
+/* ---------- 6. Library layout ---------- */
+.stats { display: flex; gap: 22px; flex-wrap: wrap; color: var(--text-3); margin: 0 0 26px 70px; }
+.stats strong { color: var(--text); font-weight: 600; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filters #filter-q { width: 190px; }
+.segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--field); border: 1px solid var(--line); }
+.segmented button {
+  height: 30px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--text-2); cursor: pointer; font-size: 13px; transition: background 160ms var(--ease), color 160ms;
+}
+.segmented button.active { background: var(--ink); color: var(--ink-text); font-weight: 600; }
+
+.library { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; align-items: start; }
+.library-main { position: relative; min-width: 0; }
+.library-side { display: flex; flex-direction: column; gap: 22px; position: sticky; top: 92px; }
+
+.index { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.index button {
+  border: 0; background: none; cursor: pointer; padding: 3px 0; color: var(--text-3);
+  font-size: 14px; display: flex; align-items: center; gap: 9px; transition: color 140ms;
+}
+.index button sup { font-family: var(--mono); font-size: 10px; }
+.index button:hover { color: var(--text-2); }
+.index button.active { color: var(--text); font-weight: 600; }
+
+/* ---------- 7. Shelf (axonometric view) ----------
+   Only the sheets near the visible area are drawn (JS), so the shelf can
+   hold every file of a big folder and still scroll smoothly. */
+.shelf {
+  position: relative; height: 470px; overflow: hidden; border-radius: 20px;
+  perspective: 1500px; perspective-origin: 30% 20%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 92%, transparent 100%);
+  cursor: grab; user-select: none; touch-action: pan-y;
+}
+.shelf.dragging { cursor: grabbing; }
+.shelf-track {
+  position: absolute; left: 0; top: 0; bottom: 0; transform-style: preserve-3d;
+  /* --k: the sheets' scale, set by JS from the shelf's height (anchored bottom-left) */
+  transform-origin: 0 100%;
+  transform: translateX(var(--offset, 0px)) scale(var(--k, 1)); transition: transform 240ms var(--ease);
+}
+.shelf.dragging .shelf-track { transition: none; }
+.sheet, .divider {
+  position: absolute; bottom: 64px; left: var(--x); transform-origin: 0 100%;
+  transform: translateX(var(--push, 0px)) translateY(var(--lift, 0px)) rotateY(-58deg);
+  transition: transform 340ms var(--spring), box-shadow 200ms;
+}
+.sheet {
+  width: 150px; height: 196px; border-radius: 12px; padding: 14px 12px; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; color: #121414;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 13px, rgba(0, 0, 0, 0.06) 13px 15px) 12px 42px / 60% 64px no-repeat,
+    linear-gradient(165deg, color-mix(in srgb, var(--c) 18%, #fff), color-mix(in srgb, var(--c) 38%, #f4f6f8));
+  box-shadow: var(--sheet-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.sheet-name { font-size: 11px; font-weight: 600; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-all; }
+.sheet-ext { font-family: var(--mono); font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: color-mix(in srgb, var(--c) 70%, #000); }
+.sheet .flag { position: absolute; top: 10px; right: 10px; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+.divider {
+  width: 168px; height: 226px; border-radius: 14px; padding: 16px 14px; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; color: #fff;
+  background:
+    radial-gradient(60% 40% at 30% 10%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 65%, #000));
+  box-shadow: var(--sheet-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+.divider::before {
+  content: ""; position: absolute; top: -16px; left: 14px; width: 66px; height: 22px;
+  border-radius: 8px 8px 0 0; background: color-mix(in srgb, var(--c) 80%, #fff);
+}
+.divider .div-name { font: 600 17px/1.1 var(--font-display); letter-spacing: -0.01em; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.divider .div-count { font-family: var(--mono); font-size: 12px; opacity: 0.85; }
+.sheet:hover { --lift: -30px; box-shadow: var(--sheet-shadow), 0 0 0 2px color-mix(in srgb, var(--c) 60%, #fff); }
+.sheet:hover ~ .sheet, .sheet:hover ~ .divider { --push: 64px; }
+.sheet.selected { --lift: -46px; box-shadow: var(--sheet-shadow), 0 0 0 2px var(--accent); }
+.sheet.selected ~ .sheet, .sheet.selected ~ .divider { --push: 80px; }
+
+/* Shelf mode fits the window: no page scroll at all. The shelf takes every
+   pixel left between the toolbar and the map, so the mouse wheel only ever
+   means "browse the shelf". The side column keeps its height and the Findings
+   list scrolls inside its own panel. (Chart and List keep normal page scroll.) */
+.view.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) {
+  height: 100vh; min-height: 560px; display: flex; flex-direction: column; padding-bottom: 18px;
+}
+/* It always fits, so no page scrollbar at all (not even a flash while the screen slides in). */
+html:has(.library-view:not([hidden]) .mode-panel[data-mode="shelf"]:not([hidden])) { overflow-y: hidden; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library {
+  flex: 1; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr);
+}
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-main { display: flex; flex-direction: column; min-height: 0; }
+.mode-panel[data-mode="shelf"] { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .shelf { flex: 1; height: auto; min-height: 240px; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-side { position: relative; top: 0; min-height: 0; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .findings { flex: 0 1 auto; min-height: 96px; display: flex; flex-direction: column; overflow: hidden; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) #insights { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-right: -8px; padding-right: 8px; }
+.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .finding-body { max-height: none; overflow: visible; }
+/* A slim scrollbar for the Findings list, in the theme's colours. */
+#insights { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+
+/* Short windows (a small, non-maximised window): the same layout, a tighter
+   vertical rhythm, so the shelf keeps most of the height. */
+@media (max-height: 780px) {
+  .view { padding-top: 94px; }
+  .view-head { margin-bottom: 14px; }
+  .say h1 { font-size: 23px; }
+  .stats { margin-bottom: 16px; }
+  .toolbar { margin-bottom: 10px; }
+  .library-side { gap: 14px; }
+  .index { gap: 1px; }
+  .index button { padding: 1px 0; font-size: 13px; }
+  .hint { margin-top: 8px; }
+  .home { padding-top: 88px; padding-bottom: 20px; }
+  .hello { margin-bottom: 26px; }
+  .hello h1 { font-size: 34px; }
+  .big-folder { zoom: 0.88; }
+  .home-foot { margin-top: 18px; }
+}
+
+/* Category map under the shelf: where you are, and where each category is. */
+.shelf-map { position: relative; margin: 10px 32px 0; height: 14px; cursor: pointer; touch-action: none; user-select: none; }
+.shelf-map::before { content: ""; position: absolute; inset: -9px -6px; }   /* a taller, easier target */
+.shelf-map.scrubbing { cursor: grabbing; }
+.shelf-map-segments { display: flex; gap: 3px; height: 100%; border-radius: 999px; overflow: hidden; }
+.shelf-map-segments span { height: 100%; border-radius: 4px; --c: #999; background:
+  linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 60%, color-mix(in srgb, var(--c) 75%, #000)); opacity: 0.85; }
+.shelf-map-segments span { min-width: 6px; transition: filter 140ms var(--ease), opacity 140ms var(--ease); }   /* tiny categories stay clickable */
+.shelf-map:not(.scrubbing) .shelf-map-segments span:hover { opacity: 1; filter: brightness(1.15) saturate(1.1); }
+.shelf-map.scrubbing .shelf-window { transition: none; }
+.shelf-window:hover { cursor: grab; }
+.shelf-map.scrubbing .shelf-window { cursor: grabbing; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg) 60%, transparent), 0 0 14px color-mix(in srgb, var(--text) 25%, transparent); }
+/* The name of the colour under the pointer, floating above the map. */
+.shelf-map-label {
+  position: absolute; bottom: calc(100% + 10px); left: 0; translate: -50% 4px; z-index: 2;
+  padding: 4px 10px 4px 9px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500;
+  background: var(--surface); color: var(--text); box-shadow: var(--card-shadow);
+  opacity: 0; transition: opacity 140ms var(--ease), translate 180ms var(--ease), left 120ms var(--ease);
+}
+.shelf-map-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.shelf-map-label.show { opacity: 1; translate: -50% 0; }
+.shelf-window {
+  position: absolute; top: -4px; bottom: -4px; border-radius: 999px; pointer-events: auto;
+  border: 1.5px solid var(--text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--bg) 60%, transparent);
+  transition: left 240ms var(--ease), width 240ms var(--ease);
+}
+.hint { margin-top: 12px; color: var(--text-3); font-size: 12px; text-align: center; }
+
+/* ---------- 8. Card, findings, chart, list ---------- */
+/* The file card: solid (not glass) so it stays readable over the sheets.
+   Folio flies in and perches on its corner. */
+/* The slot at the top of the side column, shared by the category list and
+   the file card. The card floats over the slot (absolute), the list slides
+   away to the right, and the slot's height glides between the two sizes
+   (JS sets exact pixel heights so CSS can transition them). */
+.side-slot { position: relative; flex-shrink: 0; transition: height 360ms var(--ease); }
+.index { transition: transform 340ms var(--ease), opacity 260ms var(--ease); }
+.index.leaving { transform: translateX(56px); opacity: 0; pointer-events: none; }
+
+/* Folio perches on the card's top edge: top: 30px leaves room for him. */
+.file-card {
+  position: absolute; top: 30px; left: 0; right: 0; z-index: 6;
+  padding: 40px 20px 18px; border-radius: 22px;
+  background: var(--surface); box-shadow: var(--card-shadow);
+  transform-origin: 50% 0;
+}
+.file-card .card-body { overflow: hidden; }
+.file-card.opening { animation: unfold 440ms var(--spring); }
+.file-card.closing { animation: fold 200ms var(--ease) forwards; }
+@keyframes unfold { from { opacity: 0; transform: scale(0.5) translateY(-14px); } }
+@keyframes fold { to { opacity: 0; transform: scale(0.6) translateY(-10px); } }
+.file-card .said { font-size: 12px; color: var(--accent-text); font-weight: 600; margin-bottom: 4px; }
+.file-card h3 { margin: 0 24px 2px 0; font: 600 15px/1.3 var(--font-display); word-break: break-word; }
+.file-card .where { font-size: 12px; color: var(--text-3); word-break: break-all; }
+.file-card dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 14px 0 0; font-size: 12px; }
+.file-card dt { color: var(--text-3); }
+.file-card dd { margin: 0; font-family: var(--mono); display: flex; align-items: center; gap: 7px; }
+.file-card .why { margin-top: 12px; font-size: 12px; color: var(--text-2); }
+.file-card .close { position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; }
+.file-card .close svg { width: 14px; height: 14px; }
+/* The flying Folio. Its position is the animation's job alone: no mood
+   bounce or hop on top of it (that stacking caused the landing jitter). */
+.courier { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; will-change: transform; }
+.folio.courier { animation: none !important; }
+
+.findings { padding: 16px 16px 8px; border-radius: 18px; }
+.finding { border-top: 1px solid var(--line); }
+.finding summary { display: flex; align-items: center; gap: 8px; padding: 9px 0; cursor: pointer; list-style: none; font-size: 13px; }
+.finding summary::-webkit-details-marker { display: none; }
+.finding .count { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+.finding summary::after {
+  content: ""; width: 5px; height: 5px; border-right: 1.5px solid var(--text-3); border-bottom: 1.5px solid var(--text-3);
+  transform: rotate(-45deg); transition: transform 160ms var(--ease); margin-right: 2px;
+}
+.finding[open] summary::after { transform: rotate(45deg); }
+.finding-body { padding: 0 0 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; max-height: 260px; overflow: auto; }
+.finding .explain { color: var(--text-3); }
+.group { display: flex; flex-direction: column; gap: 1px; padding-left: 10px; border-left: 2px solid var(--line-2); }
+.group .mono { color: var(--text-2); word-break: break-all; }
+.group-head { color: var(--text-3); }
+.none { color: var(--text-3); font-size: 13px; padding: 6px 0 10px; }
+
+.bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 3px; }
+.bar span { height: 100%; min-width: 4px; border-radius: 4px; --c: #999;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 75%, #000)); }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px 28px; margin-top: 28px; }
+.legend-item { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.legend-item .name { flex: 1; font-weight: 500; }
+.legend-item .meta { color: var(--text-3); font-family: var(--mono); font-size: 12px; }
+#distribution { padding: 40px 4px; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th {
+  padding: 8px 10px; text-align: left; font-weight: 500; color: var(--text-3);
+  border-bottom: 1px solid var(--line-2); cursor: pointer; user-select: none; white-space: nowrap;
+}
+.table th:not([data-sort]) { cursor: default; }
+.table th.sorted { color: var(--text); }
+.table th.sorted::after { content: " ↓"; }
+.table th.sorted.asc::after { content: " ↑"; }
+.table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th:first-child, .table td:first-child { padding-left: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.file-name { word-break: break-word; }
+.file-dir { display: block; font-size: 12px; color: var(--text-3); font-family: var(--mono); }
+.cat { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.table-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
+.tag {
+  display: inline-block; margin: 0 4px 2px 0; padding: 0 8px; border-radius: 999px;
+  font-size: 11px; line-height: 19px; background: var(--field); color: var(--text-2); border: 1px solid var(--line);
+}
+.tag.duplicate, .tag.renamed { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.tag.new { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+
+/* ---------- 9. Plan (preview) ----------
+   Big panels are plain surfaces (not liquid glass): glass costs GPU work
+   proportional to the element's size, and these can be very tall. */
+.preview-summary { display: flex; flex-direction: column; gap: 16px; margin: 6px 0 26px 70px; }
+.summary-line { display: flex; gap: 26px; flex-wrap: wrap; color: var(--text-3); font-size: 13px; }
+.summary-line strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.preview-summary .bar { height: 8px; }
+.preview-summary .legend { display: none; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+.pane { padding: 18px 20px 14px; border-radius: 20px; min-width: 0; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.tree { font-size: 13px; }
+.tree-root { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 4px; }
+.tree-folder { margin-top: 6px; }
+.folder-row, .file-row { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+.folder-row { font-weight: 500; }
+.folder-row .meta { margin-left: auto; color: var(--text-3); font-weight: 400; font-family: var(--mono); font-size: 12px; }
+.folder-row.unchanged, .folder-row.excluded { color: var(--text-3); font-weight: 400; }
+.folder-toggle {
+  display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; min-width: 0;
+}
+.folder-toggle::before {
+  content: ""; width: 5px; height: 5px; border-right: 1.5px solid var(--text-3); border-bottom: 1.5px solid var(--text-3);
+  transform: rotate(-45deg); transition: transform 160ms var(--ease); margin: 0 3px 0 1px;
+}
+.folder-toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.file-row { padding-left: 28px; color: var(--text-2); }
+.file-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; min-width: 0; }
+/* An unticked file: still in its place, dimmed, one click from coming back. */
+.file-row.off .fname { color: var(--text-3); }
+.file-row.off .tag { opacity: 0.8; }
+.file-row .fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-note { padding-left: 51px; margin-top: -3px; margin-bottom: 4px; font-size: 12px; color: var(--warn); }
+.more-row { padding: 4px 0 4px 28px; }
+.icon { width: 15px; height: 15px; flex-shrink: 0; color: var(--text-3); }
+.folder-row .icon { color: var(--text-2); }
+
+.kept { margin-top: 30px; }
+.kept-row { display: grid; grid-template-columns: 24px minmax(160px, 260px) 1fr; gap: 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.kept-row .reason { color: var(--text-3); }
+
+.commit-bar {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 22px; height: 60px; padding: 0 10px 0 24px; border-radius: 30px; white-space: nowrap;
+}
+
+/* ---------- Dialog ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: fade 200ms var(--ease);
+}
+@keyframes fade { from { opacity: 0; } }
+.modal {
+  width: min(460px, 100%); padding: 30px 28px 22px; border-radius: 26px; text-align: center;
+  background: var(--surface); box-shadow: var(--card-shadow);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  animation: unfold 360ms var(--spring);
+}
+.modal .folio { margin-bottom: 6px; }
+.modal h2 { font: 600 21px/1.25 var(--font-display); letter-spacing: -0.02em; }
+.modal p { color: var(--text-2); max-width: 360px; }
+.modal-progress { width: 100%; height: 6px; margin-top: 8px; border-radius: 999px; background: var(--field); overflow: hidden; }
+.modal-progress span {
+  display: block; height: 100%; width: 0; border-radius: 999px; transition: width 240ms var(--ease);
+  background: linear-gradient(90deg, #7fd6ff, #01b8fe 60%, #1d6bff);
+}
+.modal-body { width: 100%; text-align: left; font-size: 13px; max-height: 220px; overflow: auto; }
+.modal-body:empty { display: none; }
+.modal-body .row { display: flex; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.modal-body .row .what { flex: 1; word-break: break-word; }
+.modal-body .row .why { color: var(--text-3); text-align: right; }
+.modal-actions { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+.modal-actions:empty { display: none; }
+
+/* ---------- Drop frame (other screens) ---------- */
+.drop-overlay {
+  position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 40px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: fade 160ms var(--ease); pointer-events: none;   /* the drop lands on the page below */
+}
+.drop-frame {
+  width: min(560px, 100%); padding: 44px 40px; border-radius: 30px; text-align: center;
+  border: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.drop-frame .folio { margin-bottom: 10px; }
+.drop-title { font: 600 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+.drop-line { color: var(--text-2); }
+
+/* ---------- History ---------- */
+.history-list { display: flex; flex-direction: column; margin-left: 70px; }
+.history-row {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr) 130px 150px 140px; gap: 16px; align-items: center;
+  padding: 14px 0; border-top: 1px solid var(--line); font-size: 13px;
+}
+.history-row:last-child { border-bottom: 1px solid var(--line); }
+.history-row .when { color: var(--text-2); }
+.history-row .where { font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-row .count { color: var(--text-2); }
+.history-row .act { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+.history-row .forget { width: 30px; height: 30px; color: var(--text-3); }
+.history-row .forget svg { width: 15px; height: 15px; }
+.tag.ok { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.tag.bad { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); border-color: transparent; }
+
+/* ---------- Narrow windows ----------
+   Folio can sit in a slim window beside your other apps. Three steps:
+   ≤1000px tighter margins · ≤820px one column · ≤560px side-panel width.
+   Same screens, same order, same behaviour: only the arrangement changes. */
+@media (max-width: 1000px) {
+  .view { padding-left: 32px; padding-right: 32px; }
+  .library { grid-template-columns: minmax(0, 1fr) 230px; gap: 20px; }
+}
+
+@media (max-width: 820px) {
+  /* Library: the side column moves under the shelf. */
+  .library { grid-template-columns: minmax(0, 1fr); }
+  .library-side { position: relative; top: 0; }
+  /* Categories: one row that scrolls sideways (dot before the name, like chips). */
+  .index { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 16px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+  .index::-webkit-scrollbar { display: none; }
+  .index button { flex-direction: row-reverse; flex-shrink: 0; white-space: nowrap; }
+  /* Shelf above, a strip below: the shelf keeps its room, the strip gives way
+     (its Findings list scrolls inside itself). */
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library { display: flex; flex-direction: column; gap: 14px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-main { flex: 1 1 auto; min-height: 250px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .shelf { min-height: 200px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-side { flex: 0 1 auto; max-height: 32vh; gap: 12px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .index { flex-shrink: 0; }
+  .library-view .hint { display: none; }
+  /* With a file card open, the strip shows just the card (no scrolling under Folio). */
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-side:has(#file-card:not([hidden])) { max-height: none; }
+  .library-side:has(#file-card:not([hidden])) .findings { display: none; }
+  /* ...and the page grows to fit the card (JS locks the shelf's height so it doesn't move). */
+  html:has(.library-view:not([hidden]) #file-card:not([hidden])) { overflow-y: auto; }
+  .view.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])):has(#file-card:not([hidden])) { height: auto; min-height: 100vh; }
+  .file-card { max-width: 420px; }
+
+  /* Plan: Now above After. */
+  .compare { grid-template-columns: minmax(0, 1fr); }
+  .kept-row { grid-template-columns: 24px minmax(0, 1fr); }
+  .kept-row .reason { grid-column: 2; margin-top: -6px; }
+
+  /* History: two lines per operation. */
+  .history-list { margin-left: 0; }
+  .history-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 10px; }
+  .history-row .where { grid-column: 1 / -1; grid-row: 2; }
+  .history-row .count { display: none; }
+
+  .mode-panel[data-mode="list"] { overflow-x: auto; }
+}
+
+@media (max-width: 560px) {
+  .view { padding-left: 16px; padding-right: 16px; }
+  .home { padding-left: 16px; padding-right: 16px; }
+
+  /* Top bar: numbers only. */
+  .topbar { gap: 10px; padding: 0 6px 0 10px; top: 12px; height: 50px; }
+  .brand span { display: none; }
+  .step { font-size: 0; padding: 0 6px; gap: 0; height: 32px; }
+  .step .n { font-size: 11px; }
+  .step-line { width: 10px; }
+  .top-actions { padding-left: 4px; }
+
+  /* Home: the folder scales down with the window. */
+  .hello h1 { font-size: 30px; }
+  .hello { margin-bottom: 26px; }
+  .big-folder { zoom: 0.64; }
+  .path-form { width: 100%; }
+
+  /* Headers: title and buttons share the width. */
+  .view-head { gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .say { gap: 12px; }
+  .say .folio { --s: 40px !important; }
+  .say h1 { font-size: 19px; }
+  .say p { font-size: 13px; }
+  .actions .button { height: 32px; padding: 0 12px; font-size: 13px; }
+  .stats, .preview-summary { margin-left: 0; }
+  .stats { gap: 6px 14px; margin-bottom: 12px; }
+
+  /* Toolbar: two rows, everything visible.
+       Shelf · Chart · List   |  Search
+       All categories | Any finding | Loose only
+     A 12-column grid lets each row split the width its own way. */
+  .toolbar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 4px; margin-bottom: 10px; }
+  .filters { display: contents; }
+  .toolbar .segmented { grid-column: 1 / 7; justify-self: start; }
+  .segmented button { padding: 0 12px; }
+  .filters #filter-q { grid-column: 7 / 13; width: 100%; min-width: 0; }
+  .filters .select { grid-column: span 4; min-width: 0; }
+  .filters .select:has(#filter-category) { grid-column: span 5; }   /* the longer label gets more room */
+  .filters .select-button { font-size: 13px; padding: 0 28px 0 11px; }
+  .filters .select-button::after { right: 12px; }
+  .filters .check { grid-column: span 3; justify-content: flex-end; gap: 6px; white-space: nowrap; font-size: 12.5px; }
+  .shelf-map { margin: 8px 8px 0; }
+
+  /* Plan's bar: full width, the reassurance line folds away. */
+  .commit-bar { left: 10px; right: 10px; transform: none; gap: 12px; padding: 0 8px 0 18px; justify-content: space-between; }
+  .commit-bar .small-text { display: none; }
+  .pane { padding: 14px 14px 10px; }
+
+  .history-row .act .button { padding: 0 10px; }
+}
+
+/* Very narrow (a slim side window, and what Windows' minimum width becomes at
+   125-150% display scaling): three toolbar rows so nothing is squeezed.
+     Shelf · Chart · List        Loose only
+     Search ................................
+     All categories   |   Any finding        */
+@media (max-width: 420px) {
+  .toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "mode loose" "q q" "cat tag"; gap: 8px; }
+  .toolbar .segmented { grid-area: mode; }
+  .filters .check { grid-area: loose; justify-self: end; }
+  .filters #filter-q { grid-area: q; }
+  .filters .select, .filters .select:has(#filter-category) { grid-column: auto; }
+  .filters .select:has(#filter-category) { grid-area: cat; }
+  .filters .select:has(#filter-tag) { grid-area: tag; }
+  .filters .select { min-width: 0; }
+  .select-menu { min-width: max(100%, 170px); }
+
+  .actions { width: 100%; }
+  .actions .button { flex: 1; }                 /* Rescan | See my plan share the row */
+  .stats { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .view, .home { padding-left: 12px; padding-right: 12px; }
+  .topbar { gap: 6px; padding: 0 4px 0 8px; }
+  .steps { gap: 2px; }
+  .step-line { width: 6px; }
+  .top-actions { gap: 0; padding-left: 2px; }
+  .icon-button { width: 30px; height: 30px; }
+  .segmented button { padding: 0 10px; }
+  .big-folder { zoom: 0.54; }
+}
+
+/* Narrow AND short: everything can't fit on one screen, so the Library scrolls
+   like a normal page, with a fixed-height shelf. (The shelf then lets the
+   vertical wheel scroll the page; drag, the map or Shift+wheel browse it.) */
+@media (max-width: 820px) and (max-height: 760px) {
+  html:has(.library-view:not([hidden]) .mode-panel[data-mode="shelf"]:not([hidden])) { overflow-y: auto; }
+  .view.library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) { height: auto; min-height: 0; display: block; padding-bottom: 40px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library { display: block; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-side { margin-top: 14px; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .shelf { flex: none; height: 270px; min-height: 0; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .library-side { max-height: none; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) .findings { min-height: 0; overflow: visible; }
+  .library-view:has(.mode-panel[data-mode="shelf"]:not([hidden])) #insights { overflow: visible; }
+}
+
+/* Short AND narrow (a small side window): the Library header's second line folds away. */
+@media (max-width: 560px) and (max-height: 720px) {
+  #lib-line { display: none; }
+}
+
+/* ---------- 10. Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}
